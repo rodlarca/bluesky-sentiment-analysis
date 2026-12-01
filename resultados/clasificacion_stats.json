@@ -1,0 +1,15 @@
+{
+    "modelo": "pysentimiento/robertuito-sentiment-analysis",
+    "total_comentarios": 627,
+    "distribucion_sentimientos": {
+        "Positivo": 64,
+        "Negativo": 310,
+        "Neutro": 253
+    },
+    "porcentajes_sentimientos": {
+        "Positivo": 10.21,
+        "Negativo": 49.44,
+        "Neutro": 40.35
+    },
+    "confianza_promedio": 0.736522345213989
+}

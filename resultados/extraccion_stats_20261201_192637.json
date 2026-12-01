@@ -1,0 +1,18 @@
+{
+    "publicaciones_con_respuestas": 199,
+    "conversaciones_procesadas": 199,
+    "conversaciones_fallidas": 0,
+    "comentarios_unicos": 689,
+    "comentarios_duplicados": 24,
+    "respuestas_directas": 460,
+    "respuestas_anidadas": 229,
+    "errores": [],
+    "run_id": "20261201_192637",
+    "query": "inteligencia artificial",
+    "idioma_busqueda": "es",
+    "profundidad": 5,
+    "publicaciones_unicas": 989,
+    "fecha_extraccion": "2026-12-01T19:31:23.855728+00:00",
+    "duracion_segundos": 286.39,
+    "archivo_datos": "comentarios_raw_20261201_192637.jsonl"
+}

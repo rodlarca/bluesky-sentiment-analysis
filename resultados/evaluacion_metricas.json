@@ -1,0 +1,62 @@
+{
+    "modelo": "pysentimiento/robertuito-sentiment-analysis",
+    "dataset": "ia_tweets.csv",
+    "registros_evaluados": 500,
+    "random_state": 42,
+    "accuracy": 0.664,
+    "metricas": {
+        "POS": {
+            "precision": 0.5491803278688525,
+            "recall": 0.7444444444444445,
+            "f1-score": 0.6320754716981132,
+            "support": 90.0
+        },
+        "NEG": {
+            "precision": 0.4421768707482993,
+            "recall": 0.8666666666666667,
+            "f1-score": 0.5855855855855856,
+            "support": 75.0
+        },
+        "NEU": {
+            "precision": 0.8658008658008658,
+            "recall": 0.5970149253731343,
+            "f1-score": 0.7067137809187279,
+            "support": 335.0
+        },
+        "accuracy": 0.664,
+        "macro avg": {
+            "precision": 0.6190526881393392,
+            "recall": 0.7360420121614152,
+            "f1-score": 0.6414582794008089,
+            "support": 500.0
+        },
+        "weighted avg": {
+            "precision": 0.7452655697152184,
+            "recall": 0.664,
+            "f1-score": 0.675109655959046,
+            "support": 500.0
+        }
+    },
+    "matriz_confusion": [
+        [
+            67,
+            2,
+            21
+        ],
+        [
+            0,
+            65,
+            10
+        ],
+        [
+            55,
+            80,
+            200
+        ]
+    ],
+    "orden_etiquetas": [
+        "POS",
+        "NEG",
+        "NEU"
+    ]
+}

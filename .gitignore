@@ -1,0 +1,35 @@
+# Credenciales
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Modelos y caché
+modelos/
+.cache/
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Datos de redes sociales
+datos/*.csv
+datos/*.jsonl
+
+# Predicciones con comentarios originales
+resultados/evaluacion_predicciones.csv
+
+# Documentación académica original
+Trabajo individual.pdf
+
+# Archivos temporales
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+datos/*.docx

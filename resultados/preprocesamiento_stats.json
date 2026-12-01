@@ -1,0 +1,15 @@
+{
+    "registros_originales": 689,
+    "uris_duplicadas_eliminadas": 0,
+    "textos_vacios_eliminados": 6,
+    "otros_idiomas_eliminados": 47,
+    "vacios_despues_limpieza": 2,
+    "textos_duplicados_eliminados": 7,
+    "version_spacy": "3.8.14",
+    "version_modelo_spacy": "3.8.0",
+    "registros_finales": 627,
+    "registros_eliminados": 62,
+    "porcentaje_conservado": 91.0,
+    "promedio_tokens": 24.883572567783094,
+    "textos_lematizados_vacios": 0
+}
