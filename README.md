@@ -1,12 +1,12 @@
-# Bluesky Sentiment Analysis
+# Análisis de sentimientos en Bluesky
 
-A Python-based natural language processing (NLP) project that classifies Spanish-language comments collected from Bluesky conversations related to artificial intelligence as positive, negative or neutral.
+Proyecto de procesamiento del lenguaje natural (NLP) desarrollado en Python para clasificar comentarios en español, recopilados de conversaciones de Bluesky relacionadas con la inteligencia artificial, en sentimientos positivos, negativos o neutros.
 
-## Overview
+## Descripción general
 
-The project implements a complete pipeline, from social media data extraction through preprocessing, sentiment inference and quantitative evaluation. It uses the official Bluesky API, spaCy and the pretrained RoBERTuito sentiment classification model.
+El proyecto implementa un flujo completo de procesamiento, desde la extracción de datos de redes sociales hasta el preprocesamiento, la clasificación de sentimientos y la evaluación cuantitativa. Utiliza la API oficial de Bluesky, spaCy y el modelo preentrenado RoBERTuito para la clasificación de sentimientos.
 
-## Project structure
+## Estructura del proyecto
 
 ```text
 bluesky-sentiment-analysis/
@@ -29,24 +29,24 @@ bluesky-sentiment-analysis/
 └── README.md
 ```
 
-The `datos/` directory is created locally during extraction. Raw comments, processed datasets and credentials are excluded from version control.
+El directorio `datos/` se crea localmente durante la extracción. Los comentarios originales, los conjuntos de datos procesados y las credenciales están excluidos del control de versiones.
 
-## Technologies
+## Tecnologías utilizadas
 
-| Technology | Purpose |
+| Tecnología | Propósito |
 |---|---|
-| Python 3.13 | Pipeline implementation |
-| AT Protocol / atproto | Bluesky API access |
-| pandas | Data processing and exploratory analysis |
-| spaCy | Spanish tokenization and lemmatization |
-| PyTorch and Transformers | Model inference |
-| RoBERTuito | Pretrained sentiment classification |
-| scikit-learn | Evaluation metrics and stratified sampling |
-| python-dotenv | Credential configuration |
+| Python 3.13 | Implementación del flujo de procesamiento |
+| AT Protocol / atproto | Acceso a la API de Bluesky |
+| pandas | Procesamiento de datos y análisis exploratorio |
+| spaCy | Tokenización y lematización en español |
+| PyTorch y Transformers | Inferencia del modelo |
+| RoBERTuito | Clasificación de sentimientos mediante un modelo preentrenado |
+| scikit-learn | Métricas de evaluación y muestreo estratificado |
+| python-dotenv | Configuración de credenciales |
 
-## Installation
+## Instalación
 
-Clone the repository and install its dependencies:
+Clonar el repositorio e instalar sus dependencias:
 
 ```bash
 git clone https://github.com/rodlarca/bluesky-sentiment-analysis.git
@@ -55,26 +55,26 @@ python -m pip install -r requirements.txt
 python -m spacy download es_core_news_sm
 ```
 
-The original experiment used spaCy 3.8.14 and `es_core_news_sm` 3.8.0.
+El experimento original utilizó spaCy 3.8.14 y `es_core_news_sm` 3.8.0.
 
-Create a `.env` file in the project root:
+Crear un archivo `.env` en la raíz del proyecto:
 
 ```dotenv
-BLUESKY_USERNAME=your-handle.bsky.social
-BLUESKY_APP_PASSWORD=your-app-password
+BLUESKY_USERNAME=tu-usuario.bsky.social
+BLUESKY_APP_PASSWORD=tu-contrasena-de-aplicacion
 ```
 
-Generate an application password in [Bluesky settings](https://bsky.app/settings/app-passwords). Direct-message permissions are not required. Never commit real credentials.
+Generar una contraseña de aplicación en la [configuración de Bluesky](https://bsky.app/settings/app-passwords). No se requieren permisos de acceso a mensajes directos. Nunca incluir credenciales reales en un commit.
 
-## Execution
+## Ejecución
 
-Run the scripts from the project root:
+Ejecutar los scripts desde la raíz del proyecto:
 
 ```bash
 python scripts/01_extraccion.py
 ```
 
-The extraction script creates a timestamped JSONL file in `datos/`. Update `INPUT_FILE` in `scripts/02_eda.py` and `scripts/03_preprocesamiento.py` to point to the newly generated file before continuing.
+El script de extracción genera un archivo JSONL identificado por fecha y hora en `datos/`. Antes de continuar, actualizar la variable `INPUT_FILE` en `scripts/02_eda.py` y `scripts/03_preprocesamiento.py` para que apunte al archivo generado.
 
 ```bash
 python scripts/02_eda.py
@@ -82,89 +82,89 @@ python scripts/03_preprocesamiento.py
 python scripts/04_clasificacion.py
 ```
 
-For evaluation, download `ia_tweets.csv` from the [IA Tweets Analysis Dataset (Spanish)](https://zenodo.org/records/10821485) and save it inside `datos/`.
+Para la evaluación, descargar `ia_tweets.csv` desde [IA Tweets Analysis Dataset (Spanish)](https://zenodo.org/records/10821485) y guardarlo en el directorio `datos/`.
 
 ```bash
 python scripts/05_evaluacion.py
 ```
 
-The first classification run downloads the pretrained model from Hugging Face. Inference supports CPU and CUDA-enabled GPU execution.
+La primera ejecución de la clasificación descarga el modelo preentrenado desde Hugging Face. La inferencia admite ejecución en CPU y GPU compatible con CUDA.
 
-## Methodology
+## Metodología
 
-1. **Extraction:** search Spanish-language posts using the query `inteligencia artificial`, retrieve direct and nested replies, and deduplicate records by URI.
-2. **Exploratory analysis:** inspect missing values, duplicates, declared languages, text length and conversation depth.
-3. **Preprocessing:** remove empty records, filter by declared Spanish language, clean links and mentions, remove duplicate texts, tokenize and lemmatize using spaCy. Preserve original text and sentiment-bearing features such as negations.
-4. **Classification:** use minimally cleaned text as input to [RoBERTuito](https://huggingface.co/pysentimiento/robertuito-sentiment-analysis), preserving context rather than feeding lemmatized text into the Transformer.
-5. **Evaluation:** compare predictions against existing reference labels in an external Spanish-language Twitter dataset, using a stratified sample of 500 records and random seed 42. No additional model training is performed.
+1. **Extracción:** búsqueda de publicaciones en español mediante la consulta `inteligencia artificial`, recuperación de respuestas directas y anidadas, y eliminación de registros duplicados mediante su URI.
+2. **Análisis exploratorio:** revisión de valores nulos, duplicados, idiomas declarados, longitud de los textos y profundidad de las conversaciones.
+3. **Preprocesamiento:** eliminación de registros vacíos, filtrado por idioma español declarado, limpieza de enlaces y menciones, eliminación de textos duplicados, tokenización y lematización mediante spaCy. Se conserva el texto original y elementos relevantes para el análisis de sentimientos, como las negaciones.
+4. **Clasificación:** utilización del texto con limpieza mínima como entrada de [RoBERTuito](https://huggingface.co/pysentimiento/robertuito-sentiment-analysis), conservando el contexto lingüístico en lugar de introducir el texto lematizado en el Transformer.
+5. **Evaluación:** comparación de las predicciones con las etiquetas de referencia de un conjunto externo de publicaciones de Twitter en español, utilizando una muestra estratificada de 500 registros y la semilla aleatoria 42. No se realiza entrenamiento adicional del modelo.
 
-## Results
+## Resultados
 
-The original extraction was conducted on December 1, 2026.
+La extracción original se realizó el 1 de diciembre de 2026.
 
-| Data collection metric | Result |
+| Indicador de recopilación de datos | Resultado |
 |---|---:|
-| Unique posts retrieved | 989 |
-| Conversations processed | 199 |
-| Failed conversations | 0 |
-| Unique comments collected | 689 |
-| Direct replies | 460 |
-| Nested replies | 229 |
-| Comments retained after preprocessing | 627 |
-| Retention rate | 91.00% |
+| Publicaciones únicas recuperadas | 989 |
+| Conversaciones procesadas | 199 |
+| Conversaciones fallidas | 0 |
+| Comentarios únicos recopilados | 689 |
+| Respuestas directas | 460 |
+| Respuestas anidadas | 229 |
+| Comentarios conservados después del preprocesamiento | 627 |
+| Porcentaje de conservación | 91,00 % |
 
-### Sentiment distribution on Bluesky
+### Distribución de sentimientos en Bluesky
 
-| Sentiment | Comments | Percentage |
+| Sentimiento | Comentarios | Porcentaje |
 |---|---:|---:|
-| Positive | 64 | 10.21% |
-| Negative | 310 | 49.44% |
-| Neutral | 253 | 40.35% |
-| **Total** | **627** | **100.00%** |
+| Positivo | 64 | 10,21 % |
+| Negativo | 310 | 49,44 % |
+| Neutro | 253 | 40,35 % |
+| **Total** | **627** | **100,00 %** |
 
-Mean model confidence: **73.65%**. Confidence is not a measure of classification accuracy.
+Confianza promedio del modelo: **73,65 %**. La confianza no constituye una medida de exactitud de la clasificación.
 
-### External model evaluation
+### Evaluación externa del modelo
 
-| Class | Precision | Recall | F1-score | Support |
+| Categoría | Precision | Recall | F1-score | Registros |
 |---|---:|---:|---:|---:|
-| Positive | 0.5492 | 0.7444 | 0.6321 | 90 |
-| Negative | 0.4422 | 0.8667 | 0.5856 | 75 |
-| Neutral | 0.8658 | 0.5970 | 0.7067 | 335 |
-| **Macro average** | **0.6191** | **0.7360** | **0.6415** | **500** |
-| Weighted average | 0.7453 | 0.6640 | 0.6751 | 500 |
+| Positivo | 0,5492 | 0,7444 | 0,6321 | 90 |
+| Negativo | 0,4422 | 0,8667 | 0,5856 | 75 |
+| Neutro | 0,8658 | 0,5970 | 0,7067 | 335 |
+| **Promedio macro** | **0,6191** | **0,7360** | **0,6415** | **500** |
+| Promedio ponderado | 0,7453 | 0,6640 | 0,6751 | 500 |
 
-**Accuracy: 66.40% (332/500 correct predictions).**
+**Exactitud (Accuracy): 66,40 % (332 de 500 predicciones correctas).**
 
-### Confusion matrix
+### Matriz de confusión
 
-Rows represent reference labels; columns represent predicted labels.
+Las filas representan las etiquetas de referencia y las columnas representan las etiquetas predichas.
 
-| Actual / Predicted | Positive | Negative | Neutral |
+| Real / Predicho | Positivo | Negativo | Neutro |
 |---|---:|---:|---:|
-| Positive | 67 | 2 | 21 |
-| Negative | 0 | 65 | 10 |
-| Neutral | 55 | 80 | 200 |
+| Positivo | 67 | 2 | 21 |
+| Negativo | 0 | 65 | 10 |
+| Neutro | 55 | 80 | 200 |
 
-The model achieves high recall for negative sentiment but frequently assigns positive or negative labels to neutral reference examples. A majority-class baseline achieves 67% accuracy but only approximately 0.2675 macro F1, compared with 0.6415 for RoBERTuito.
+El modelo obtiene un Recall elevado para el sentimiento negativo, pero asigna frecuentemente etiquetas positivas o negativas a ejemplos cuya etiqueta de referencia es neutra. Un clasificador de referencia que siempre predijera la clase mayoritaria obtendría una exactitud del 67 %, pero un F1-score macro de aproximadamente 0,2675, frente al 0,6415 obtenido por RoBERTuito.
 
-Aggregate results are available in [`resultados/`](resultados/).
+Los resultados agregados están disponibles en el directorio [`resultados/`](resultados/).
 
-## Limitations
+## Limitaciones
 
-- External evaluation metrics measure agreement with the Twitter dataset's reference labels, not accuracy on Bluesky comments. The annotation procedure and independence from model training data have not been fully verified.
-- The model identifies general sentiment, not necessarily a user's stance toward artificial intelligence.
-- API search ranking, conversation selection and declared language filtering may introduce sampling bias. The results are not representative of all Bluesky users.
-- New API extractions may return different comments. Exact reproduction of the original Bluesky results requires the original local dataset, which is not published in this repository.
+- Las métricas de evaluación externa miden la concordancia con las etiquetas de referencia del conjunto de datos de Twitter, no la exactitud sobre los comentarios de Bluesky. El procedimiento de etiquetado y la independencia respecto de los datos de entrenamiento del modelo no se han verificado completamente.
+- El modelo identifica el sentimiento general del comentario, no necesariamente la postura del usuario respecto de la inteligencia artificial.
+- El orden de los resultados de búsqueda de la API, la selección de conversaciones y el filtrado por idioma declarado pueden introducir sesgos de muestreo. Los resultados no son representativos de todos los usuarios de Bluesky.
+- Las nuevas extracciones mediante la API pueden devolver comentarios diferentes. La reproducción exacta de los resultados originales de Bluesky requiere el conjunto de datos local original, que no se publica en este repositorio.
 
-## References and resources
+## Referencias y recursos
 
-- [Bluesky API documentation](https://docs.bsky.app/)
-- [RoBERTuito sentiment analysis model](https://huggingface.co/pysentimiento/robertuito-sentiment-analysis)
-- [spaCy Spanish models](https://spacy.io/models/es)
+- [Documentación de la API de Bluesky](https://docs.bsky.app/)
+- [Modelo RoBERTuito para análisis de sentimientos](https://huggingface.co/pysentimiento/robertuito-sentiment-analysis)
+- [Modelos de spaCy en español](https://spacy.io/models/es)
 - [IA Tweets Analysis Dataset (Spanish), Zenodo](https://zenodo.org/records/10821485)
-- [scikit-learn classification metrics](https://scikit-learn.org/stable/modules/model_evaluation.html)
+- [Métricas de clasificación de scikit-learn](https://scikit-learn.org/stable/modules/model_evaluation.html)
 
-## Academic context
+## Contexto académico
 
-Developed as part of an Artificial Intelligence diploma program to demonstrate practical NLP techniques using real-world social media data.
+Proyecto desarrollado como parte de un diplomado en Inteligencia Artificial, con el propósito de demostrar la aplicación práctica de técnicas de procesamiento del lenguaje natural sobre datos reales de redes sociales.
